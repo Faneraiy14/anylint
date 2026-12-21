@@ -140,7 +140,7 @@ anylint looks for `anylint.json` (or `.anylint.json`) starting from the analyzed
 }
 ```
 
-- A rule's value is a severity (`off`, `info`, `warning`, `error`) or an object with an optional `severity` plus that rule's options. Today `deep-nesting` (`maxDepth`, default 4) and `long-function` (`maxStatements`, default 30) take options.
+- A rule's value is a severity (`off`, `info`, `warning`, `error`) or an object with an optional `severity` plus that rule's options. Today `deep-nesting` (`maxDepth`, default 4), `long-function` (`maxStatements`, default 30), `complex-function` (`maxCognitive`, default 15) and `duplicate-code` (`minLines`, default 8) take options.
 - `parse-error` and `unreadable-file` (findings the analyzer emits itself) can be overridden too, e.g. when `nx`/`node` isn't installed on a machine.
 - `exclude` uses `.gitignore`-like globs relative to the config file: a pattern without `/` matches a file or directory name at any depth; a pattern with `/` matches a path from the config's directory (and everything under it); `*`, `**`, `?` work as usual. The built-in skip list (`vendor`, `node_modules`, `dist`, ...) still applies.
 - Unknown rule names, unknown options and bad values are an error (exit code 2), not silently ignored: a typo would otherwise look like a setting that took effect.
@@ -239,7 +239,7 @@ Adding a new language = write one `LanguageProvider` class and register it with 
 
 ## Resilience against new PHP releases
 
-CI runs the test suite across a matrix of PHP versions (8.1–8.4) plus a separate nightly build — so an incompatibility with a new PHP release shows up in a few minutes in Actions, not painfully a year later by hand. The only real dependency is `nikic/php-parser`, an actively maintained package that keeps itself updated for new PHP versions; `composer.lock` is committed for reproducible builds.
+CI runs the test suite across a matrix of PHP versions (8.1–8.4) plus a separate job on PHP 8.5 (allowed to fail) — so an incompatibility with a new PHP release shows up in a few minutes in Actions, not painfully a year later by hand. The only real dependency is `nikic/php-parser`, an actively maintained package that keeps itself updated for new PHP versions; `composer.lock` is committed for reproducible builds.
 
 ## License
 
